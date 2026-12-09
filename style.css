@@ -1,0 +1,317 @@
+/* =========================================================
+   style.css  —  colours and look of SWS Suraksha Bot
+   Change the colours here and the whole app changes.
+   ========================================================= */
+:root {
+  --navy:    #12305C;   /* trust colour (header) */
+  --caution: #F4C430;   /* warning yellow */
+  --scam:    #C62828;   /* red = scam */
+  --safe:    #1E7A4C;   /* green = safe */
+  --help:    #B45309;   /* orange = act now */
+  --paper:   #EEF1F5;   /* page background */
+  --card:    #FFFFFF;   /* bubbles */
+  --ink:     #1A2233;   /* text */
+  --soft:    #5B6475;   /* small text */
+  --line:    #D5DBE4;   /* borders */
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dark mode for phones set to dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1724; --card: #1A2436; --ink: #E8ECF2; --soft: #9AA5B8; --line: #2C3950;
+  }
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Mukta", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  font-size: 0.95rem;   /* a little smaller so the phone screen feels light */
+}
+
+/* The app is one tall column, like a phone */
+.app {
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* ---------- Top bar ---------- */
+.topbar { background: var(--navy); color: #fff; }
+.bot-logo { width: 34px; height: 34px; flex-shrink: 0; }
+.app-name {
+  font-family: "Baloo 2", "Baloo Paaji 2", sans-serif;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+.app-sub { color: var(--caution); font-size: 0.78rem; }
+.school-logo { height: 40px; width: 40px; background: #fff; border-radius: 50%; padding: 1px; flex-shrink: 0; }
+
+/* ---------- Language buttons ---------- */
+.langbar { background: var(--card); border-bottom: 1px solid var(--line); }
+.lang-btn {
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.lang-btn.active { background: var(--navy); color: #fff; }
+
+/* ---------- Warning strip ---------- */
+.warning {
+  background: var(--caution);
+  color: #1A1A1A;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(0,0,0,0.25);
+}
+
+/* ---------- Chat area ---------- */
+.chat { overflow-y: auto; }
+
+.msg { display: flex; margin-bottom: 10px; }
+.msg.user { justify-content: flex-end; }
+
+/* School logo beside bot messages */
+.avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--line);
+  margin-right: 8px; flex-shrink: 0; align-self: flex-start;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+.bot .bubble {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top-left-radius: 4px;
+}
+.user .bubble {
+  background: var(--navy);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+.bubble p { margin: 0 0 5px; }
+.bubble p:last-child { margin-bottom: 0; }
+
+/* The PIN/OTP reminder inside the chat */
+.bubble.pin-warning { background: var(--caution); color: #1A1A1A; border-color: #1A1A1A; font-weight: 600; }
+.bubble img { max-width: 100%; border-radius: 10px; display: block; }
+/* Picture the user attached (small, like the old bot) */
+.bubble img.img-thumb { max-width: 170px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.3); }
+.bubble img.img-thumb:last-child { margin-bottom: 0; }
+
+/* ---------- Scam card ---------- */
+.card-title {
+  font-family: "Baloo 2", "Baloo Paaji 2", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 6px 0 4px;
+}
+
+/* ---------- Suraksha meter (the gauge, from the old bot) ---------- */
+.meter-head { display: flex; align-items: center; gap: 10px; }
+.gauge { width: 72px; height: 39px; flex-shrink: 0; color: var(--ink); }
+.meter-label {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--soft);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.verdict { font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.verdict.SAFE    { color: var(--safe); }
+.verdict.CAUTION { color: var(--help); }
+.verdict.DANGER  { color: var(--scam); }
+
+/* The STAMP — the most important thing on screen */
+.stamp {
+  display: inline-block;
+  font-family: "Baloo 2", "Baloo Paaji 2", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  padding: 0 10px;
+  border: 3px double currentColor;
+  border-radius: 6px;
+  transform: rotate(-5deg);
+  animation: stampIn 0.35s ease-out;
+}
+.stamp.scam { color: var(--scam); }
+.stamp.safe { color: var(--safe); }
+.stamp.help { color: var(--help); }
+
+@keyframes stampIn {
+  from { transform: rotate(-5deg) scale(1.8); opacity: 0; }
+  to   { transform: rotate(-5deg) scale(1);   opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
+}
+
+.helpline {
+  margin-top: 6px !important;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: rgba(198, 40, 40, 0.08);
+  font-weight: 600;
+}
+.helpline a { color: var(--scam); }
+
+/* Listen + translate buttons under each bot reply */
+.tools { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tools button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  padding: 0 8px;
+}
+.tools button.on { border-color: var(--navy); color: var(--navy); font-weight: 600; }
+
+/* Typing dots */
+.dots span {
+  display: inline-block; width: 7px; height: 7px; margin: 0 2px;
+  background: var(--soft); border-radius: 50%;
+  animation: blink 1s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+/* ---------- Quick buttons (chips) ---------- */
+.chips-wrap { border-top: 1px solid var(--line); background: var(--card); }
+.chips-label { color: var(--soft); font-size: 0.7rem; }
+.chips { overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+}
+.chip:hover { border-color: var(--navy); }
+
+/* ---------- Typing bar ---------- */
+.inputbar { background: var(--card); border-top: 1px solid var(--line); }
+.icon-btn { font-size: 1rem; border: 1px solid var(--line); background: var(--paper); padding: 4px 10px; }
+.icon-btn.listening { background: var(--scam); color: #fff; }
+.send-btn { background: var(--navy); color: #fff; font-size: 1rem; padding: 4px 14px; }
+.send-btn:hover { background: #0B2246; color: #fff; }
+#userInput { background: var(--card); color: var(--ink); border-color: var(--line); font-size: 0.92rem; }
+.credit { font-size: 0.66rem; color: var(--soft); }
+
+/* ---------- Picture bar above the typing box (from the old bot) ---------- */
+.preview {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #FFF4DE; color: #7A5011;
+  font-size: 0.8rem;
+  padding: 7px 9px; border-radius: 10px; margin-bottom: 7px;
+}
+.preview-top { display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+.preview-top img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.preview-x { margin-left: auto; border: none; background: none; color: #7A5011; font-weight: 700; font-size: 1rem; padding: 0 4px; }
+.flag-row { display: flex; gap: 5px; flex-wrap: wrap; }
+.flag-btn {
+  font-size: 0.74rem; font-weight: 600;
+  background: #fff; border: 1px solid #E3C892; color: #7A5011;
+  padding: 2px 9px; border-radius: 12px;
+}
+.flag-btn.on { background: #7A5011; color: #fff; border-color: #7A5011; }
+
+/* Clear focus outline for keyboard users */
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid var(--caution);
+  outline-offset: 2px;
+}
+
+/* ---------- History + Clear ---------- */
+.tool-btn {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tool-btn .lbl { margin-left: 4px; }
+/* Small phones: show only the 🕘 / 🧹 icons */
+@media (max-width: 480px) {
+  .tool-btn .lbl { display: none; }
+}
+.tool-btn:hover { border-color: var(--navy); }
+
+.confirm-box { background: #FDECEC; color: #1A1A1A; border-bottom: 1px solid var(--scam); font-weight: 600; }
+.confirm-box[hidden], .history-panel[hidden] { display: none !important; }
+
+/* The history panel covers the chat area */
+.history-panel {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  background: var(--paper);
+  overflow-y: auto;
+}
+.history-title {
+  font-family: "Baloo 2", "Baloo Paaji 2", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.history-item { text-align: left; background: var(--card); color: var(--ink); border-color: var(--line); }
+.history-item small { color: var(--soft); display: block; }
+.history-empty { color: var(--soft); }
+.history-item.active-chat { border-left: 4px solid var(--navy); }
+
+/* ---------- Pop-up message ---------- */
+.popup {
+  position: fixed;
+  left: 50%;
+  bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 50;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(18, 48, 92, 0.35);
+  animation: popIn 0.25s ease-out;
+}
+.popup[hidden] { display: none; }
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .popup { animation: none; } }
